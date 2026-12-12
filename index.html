@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131c">
+  <meta name="description" content="TimeMaster is your focused space for countdowns, stopwatch sessions, and Pomodoro work.">
+  <title>TimeMaster — Timer &amp; Stopwatch</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="TimeMaster home">
+        <span class="brand-mark" aria-hidden="true">◷</span>
+        <span>time<span class="brand-accent">master</span></span>
+      </a>
+      <div class="topbar-tools">
+        <div class="date-block">
+          <span class="eyebrow">YOUR DAY</span>
+          <time id="current-date"></time>
+        </div>
+        <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Mute sounds">
+          <span id="sound-icon" aria-hidden="true">♫</span>
+          <span id="sound-label">Sound on</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="welcome-row" aria-label="Welcome">
+      <div>
+        <p class="eyebrow">A LITTLE MORE FOCUS, A LITTLE LESS RUSH</p>
+        <h1 id="welcome-message">Make this moment count.</h1>
+      </div>
+      <span class="welcome-sparkle" aria-hidden="true">✳</span>
+    </section>
+
+    <section class="timer-card" aria-label="Timer dashboard">
+      <nav class="tabs" role="tablist" aria-label="Choose a timer">
+        <button class="tab is-active" id="tab-countdown" type="button" role="tab" aria-selected="true" aria-controls="panel-countdown" data-panel="countdown">
+          <span aria-hidden="true">◷</span> Countdown
+        </button>
+        <button class="tab" id="tab-stopwatch" type="button" role="tab" aria-selected="false" aria-controls="panel-stopwatch" data-panel="stopwatch" tabindex="-1">
+          <span aria-hidden="true">⏱</span> Stopwatch
+        </button>
+        <button class="tab" id="tab-pomodoro" type="button" role="tab" aria-selected="false" aria-controls="panel-pomodoro" data-panel="pomodoro" tabindex="-1">
+          <span aria-hidden="true">◉</span> Pomodoro
+        </button>
+      </nav>
+
+      <section class="timer-panel" id="panel-countdown" role="tabpanel" aria-labelledby="tab-countdown">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">YOUR PERSONAL COUNTDOWN</p>
+            <h2>Make time for what matters.</h2>
+          </div>
+          <span class="status-pill" id="countdown-status">READY</span>
+        </div>
+
+        <div class="timer-face" id="countdown-face" style="--progress: 0%">
+          <div class="timer-face-inner">
+            <span class="clock-display" id="countdown-display" aria-live="off">00:00:00</span>
+            <span class="clock-caption" id="countdown-caption">HOURS&nbsp; : &nbsp;MINUTES&nbsp; : &nbsp;SECONDS</span>
+          </div>
+        </div>
+
+        <fieldset class="time-inputs" id="countdown-inputs">
+          <legend class="eyebrow">SET YOUR TIME</legend>
+          <label>
+            <span>Hours</span>
+            <input id="input-hours" type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="00" aria-label="Hours">
+          </label>
+          <span class="input-colon" aria-hidden="true">:</span>
+          <label>
+            <span>Minutes</span>
+            <input id="input-minutes" type="number" min="0" max="59" step="1" inputmode="numeric" placeholder="00" aria-label="Minutes">
+          </label>
+          <span class="input-colon" aria-hidden="true">:</span>
+          <label>
+            <span>Seconds</span>
+            <input id="input-seconds" type="number" min="0" max="59" step="1" inputmode="numeric" placeholder="00" aria-label="Seconds">
+          </label>
+        </fieldset>
+
+        <div class="controls">
+          <button class="button button-primary" id="countdown-start" type="button"><span aria-hidden="true">▶</span> Start timer</button>
+          <button class="button button-secondary" id="countdown-pause" type="button" disabled><span aria-hidden="true">Ⅱ</span> Pause</button>
+          <button class="button button-quiet" id="countdown-reset" type="button" disabled><span aria-hidden="true">↺</span> Reset</button>
+        </div>
+        <p class="feedback" id="countdown-feedback" role="status" aria-live="polite">Set a time above and you’re ready to go.</p>
+      </section>
+
+      <section class="timer-panel" id="panel-stopwatch" role="tabpanel" aria-labelledby="tab-stopwatch" hidden>
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">EVERY SECOND, YOURS</p>
+            <h2>Find your own pace.</h2>
+          </div>
+          <span class="status-pill" id="stopwatch-status">READY</span>
+        </div>
+
+        <div class="timer-face stopwatch-face" id="stopwatch-face" style="--progress: 0%">
+          <div class="timer-face-inner">
+            <span class="clock-display" id="stopwatch-display" aria-live="off">00:00:00</span>
+            <span class="clock-caption">ELAPSED TIME</span>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button class="button button-primary" id="stopwatch-start" type="button"><span aria-hidden="true">▶</span> Start</button>
+          <button class="button button-secondary" id="stopwatch-pause" type="button" disabled><span aria-hidden="true">Ⅱ</span> Pause</button>
+          <button class="button button-quiet" id="stopwatch-lap" type="button" disabled><span aria-hidden="true">⚑</span> Lap</button>
+          <button class="button button-quiet" id="stopwatch-reset" type="button" disabled><span aria-hidden="true">↺</span> Reset</button>
+        </div>
+
+        <div class="laps-section">
+          <div class="laps-heading">
+            <h3>Lap history</h3>
+            <span id="lap-count">0 LAPS</span>
+          </div>
+          <ol class="lap-list" id="lap-list" aria-live="polite">
+            <li class="empty-laps">Your laps will show up here.</li>
+          </ol>
+        </div>
+        <p class="feedback" id="stopwatch-feedback" role="status" aria-live="polite">Start the clock whenever you’re ready.</p>
+      </section>
+
+      <section class="timer-panel" id="panel-pomodoro" role="tabpanel" aria-labelledby="tab-pomodoro" hidden>
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">FOCUS, THEN RESET</p>
+            <h2>Small steps. Deep focus.</h2>
+          </div>
+          <span class="status-pill" id="pomodoro-status">READY</span>
+        </div>
+
+        <div class="session-switcher" aria-label="Pomodoro session">
+          <button class="session-chip is-selected" type="button" data-session="work" aria-pressed="true">Focus <span>25 min</span></button>
+          <button class="session-chip" type="button" data-session="short" aria-pressed="false">Short break <span>5 min</span></button>
+          <button class="session-chip" type="button" data-session="long" aria-pressed="false">Long break <span>15 min</span></button>
+        </div>
+
+        <div class="timer-face pomodoro-face" id="pomodoro-face" style="--progress: 0%">
+          <div class="timer-face-inner">
+            <span class="session-label" id="session-label">FOCUS SESSION</span>
+            <span class="clock-display" id="pomodoro-display" aria-live="off">25:00</span>
+            <span class="clock-caption" id="pomodoro-caption">SESSION 1 · READY WHEN YOU ARE</span>
+          </div>
+        </div>
+
+        <div class="session-count">
+          <span class="count-icon" aria-hidden="true">✦</span>
+          <span><strong id="completed-count">0</strong> focus sessions completed</span>
+          <span class="count-dots" id="session-dots" aria-label="0 of 4 focus sessions completed">○ ○ ○ ○</span>
+        </div>
+
+        <div class="controls">
+          <button class="button button-primary" id="pomodoro-start" type="button"><span aria-hidden="true">▶</span> Start focus</button>
+          <button class="button button-secondary" id="pomodoro-pause" type="button" disabled><span aria-hidden="true">Ⅱ</span> Pause</button>
+          <button class="button button-quiet" id="pomodoro-reset" type="button"><span aria-hidden="true">↺</span> Reset</button>
+        </div>
+        <p class="feedback" id="pomodoro-feedback" role="status" aria-live="polite">Ready for one focused session?</p>
+      </section>
+
+      <footer class="card-footer">
+        <span><span class="live-dot" aria-hidden="true"></span> Your time stays yours. Everything runs locally.</span>
+        <span>Made for the moments that matter <span class="footer-heart" aria-hidden="true">♥</span></span>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
